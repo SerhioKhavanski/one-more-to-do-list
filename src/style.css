@@ -1,3 +1,122 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* style.css */
+
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-100 min-h-screen flex justify-center items-start p-10;
+  font-family: Inter, sans-serif;
+}
+
+#root {
+  @apply w-full max-w-2xl;
+}
+
+h1 {
+  @apply text-5xl font-black mb-8 bg-gradient-to-r from-violet-400 to-fuchsia-500 bg-clip-text text-transparent animate-pulse;
+}
+
+/* FORM */
+
+form {
+  @apply flex gap-3 mb-8 bg-zinc-900/80 backdrop-blur-xl border border-zinc-800 rounded-2xl p-4 shadow-2xl;
+}
+
+form input {
+  @apply flex-1 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none transition-all duration-300 text-zinc-100;
+}
+
+form input:focus {
+  @apply border-violet-500 shadow-lg shadow-violet-500/20 scale-[1.02];
+}
+
+form button {
+  @apply bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-violet-900/40;
+}
+
+/* TASK LIST */
+
+ul {
+  @apply flex flex-col gap-4;
+}
+
+/* TASK ITEM */
+
+li {
+  @apply bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex items-center gap-4 transition-all duration-300 hover:border-violet-500/50 hover:shadow-xl hover:shadow-violet-900/20 hover:-translate-y-1 animate-[fadeIn_.4s_ease];
+}
+
+/* TASK TEXT */
+
+li {
+  @apply text-lg font-medium;
+}
+
+/* CHECKBOX */
+
+li input[type="checkbox"] {
+  @apply w-5 h-5 accent-violet-500 cursor-pointer transition-transform duration-200 hover:scale-125;
+}
+
+/* BUTTONS */
+
+li button {
+  @apply px-4 py-2 rounded-xl font-medium transition-all duration-300;
+}
+
+li button:nth-of-type(1) {
+  @apply bg-emerald-600/20 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500 hover:text-white hover:scale-105;
+}
+
+li button:nth-of-type(2) {
+  @apply bg-rose-600/20 text-rose-400 border border-rose-500/20 hover:bg-rose-500 hover:text-white hover:scale-105;
+}
+
+/* DONE TASK */
+
+li:has(input:checked) {
+  @apply opacity-60 border-zinc-700 bg-zinc-900/50;
+}
+
+li:has(input:checked)::before {
+  content: "✓";
+  @apply text-emerald-400 text-xl font-bold;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-zinc-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-violet-600;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
